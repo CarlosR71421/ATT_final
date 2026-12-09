@@ -20,12 +20,22 @@
 
 * {
     box-sizing: border-box;
-    }
+}
+
+html {
+    min-width: 320px;
+}
 
 body {
+    min-height: 100vh;
+    margin: 0;
     background-color: var(--crema);
     color: var(--texto);
     font-family: 'Montserrat', sans-serif;
+}
+
+img {
+    max-width: 100%;
 }
 
 .app-header {
@@ -33,7 +43,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    padding: 18px clamp(20px, 5vw, 64px);
+    padding: 18px clamp(16px, 5vw, 64px);
     background: var(--verde);
     color: var(--blanco);
     border-bottom: 3px solid var(--dorado);
@@ -55,11 +65,12 @@ body {
 
 .navbar-brand p {
     margin: 5px 0 0;
-    color: #eadfe1;
+    color: var(--crema);
     font-size: 0.9rem;
 }
 
-.header-actions, .user-actions {
+.header-actions,
+.user-actions {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -68,9 +79,9 @@ body {
 }
 
 .welcome-message {
-    color: #f3e9e7;
+    color: var(--crema);
     font-size: 0.95rem;
-        }
+}
 
 .container {
     width: min(1100px, calc(100% - 32px));
@@ -78,16 +89,24 @@ body {
 }
 
 .card {
-    padding: clamp(18px, 3vw, 30px);
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
+    min-width: 0;
+    padding: clamp(16px, 3vw, 30px);
+    background: var(--blanco);
+    border: 1px solid var(--dorado);
     border-radius: 14px;
-    box-shadow: 0 8px 24px rgb(63 23 38 / 7%);
+    box-shadow: 0 8px 24px rgb(66 70 56 / 10%);
 }
 
-h2, h3 {
-    color: var(--color-wine);
+h2,
+h3 {
+    color: var(--verde-oscuro);
     font-family: 'Cormorant Garamond', serif;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -97,7 +116,8 @@ table {
     background: var(--blanco);
 }
 
-th, td {
+th,
+td {
     padding: 13px 14px;
     border-bottom: 1px solid var(--crema);
     text-align: left;
@@ -113,7 +133,9 @@ th {
 input,
 textarea,
 select {
+    display: block;
     width: 100%;
+    max-width: 100%;
     margin: 6px 0 16px;
     padding: 11px 12px;
     border: 1px solid var(--dorado);
@@ -136,7 +158,7 @@ button,
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 40px;
+    min-height: 42px;
     padding: 10px 15px;
     border: 1px solid var(--verde-oscuro);
     border-radius: 7px;
@@ -144,8 +166,10 @@ button,
     color: var(--blanco);
     font: inherit;
     font-weight: 600;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 button:hover,
@@ -161,7 +185,7 @@ button:hover,
 }
 
 .btn-store:hover {
-    background: var(--verde);
+    background: var(--verde-oscuro);
 }
 
 .btn-danger {
@@ -199,10 +223,33 @@ button:hover,
     margin-top: 22px;
 }
 
+.dashboard-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.dashboard-home h2 {
+    margin: 0;
+}
+
+/* Ajustes para teléfonos */
 @media (max-width: 640px) {
     .app-header {
         align-items: flex-start;
         flex-direction: column;
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .navbar-brand img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .navbar-brand h1 {
+        font-size: 1.55rem;
     }
 
     .header-actions,
@@ -212,29 +259,70 @@ button:hover,
     }
 
     .container {
-        width: min(100% - 20px, 1100px);
+        width: calc(100% - 20px);
         margin: 20px auto;
     }
 
-    .table-responsive {
-        overflow-x: auto;
+    .card {
+        padding: 16px;
+        border-radius: 10px;
     }
 
-    table {
+    /* La tabla se desplaza dentro del contenedor */
+    .table-responsive table {
         min-width: 620px;
     }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 0.88rem;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actions .btn,
+    .actions button {
+        width: 100%;
+    }
+
+    button,
+    .btn {
+        min-height: 44px;
+    }
+
+    /* Evita el zoom automático al enfocar campos en iPhone */
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+    }
 }
 
-.dashboard-home {
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
+@media (max-width: 380px) {
+    .container {
+        width: calc(100% - 16px);
+    }
 
-.dashboard-home h2 {
-    margin: 0;
+    .card {
+        padding: 13px;
+    }
+
+    .header-actions,
+    .user-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .header-actions .btn,
+    .user-actions .btn {
+        width: 100%;
+    }
 }
-    </style>
+</style>
 </head>
 
 <body>
